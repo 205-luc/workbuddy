@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WorkBuddy">
+<meta name="theme-color" content="#0f1419">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230f1419%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22180%22%20fill%3D%22%234ec9b0%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22340%22%20font-size%3D%22280%22%20font-family%3D%22Arial%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22%230f1419%22%3EW%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230f1419%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22180%22%20fill%3D%22%234ec9b0%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22340%22%20font-size%3D%22280%22%20font-family%3D%22Arial%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22%230f1419%22%3EW%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon-precomposed" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230f1419%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22180%22%20fill%3D%22%234ec9b0%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22340%22%20font-size%3D%22280%22%20font-family%3D%22Arial%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22%230f1419%22%3EW%3C/text%3E%3C/svg%3E">
+<title>WorkBuddy 工作台</title>
+<style>
+/* ============================================================
+   WorkBuddy 工作台样式
+   配色：深蓝灰底 + 青绿/琥珀强调色，护眼且专注
+   ============================================================ */
+
+:root {
+  --bg: #0f1419;
+  --bg-elevated: #1a2028;
+  --bg-card: #1e2630;
+  --bg-hover: #252f3a;
+  --border: #2d3845;
+  --border-light: #3a4655;
+  --text: #e6edf3;
+  --text-muted: #8b9bab;
+  --text-dim: #5a6878;
+  --primary: #4ec9b0;      /* 青绿 - 主色 */
+  --primary-dim: #3a9d89;
+  --accent: #f0b429;       /* 琥珀 - 强调 */
+  --accent-dim: #c79018;
+  --danger: #f06d6d;
+  --success: #7ec699;
+  --warning: #e8c547;
+  --info: #6cb6ff;
+  --purple: #b794f4;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.25);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.4);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", "Fira Code", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ============ 侧边栏导航 ============ */
+.sidebar {
+  width: 220px;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 22px 18px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sidebar-header .logo .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.sidebar-header .subtitle {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  margin-left: 18px;
+}
+
+.nav {
+  padding: 12px 10px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: rgba(78, 201, 176, 0.12);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-item .icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.nav-item .badge {
+  margin-left: auto;
+  background: var(--border-light);
+  color: var(--text-muted);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.nav-item.active .badge {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+.sidebar-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.sidebar-footer .points-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sidebar-footer .points-display .val {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sidebar-footer .streak-info {
+  color: var(--text-muted);
+}
+
+.sidebar-footer .streak-info .val {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ============ 主内容区 ============ */
+.main {
+  flex: 1;
+  padding: 28px 36px 60px;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-header .desc {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.page-header .actions {
+  float: right;
+  display: flex;
+  gap: 8px;
+}
+
+/* ============ 卡片 ============ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title .icon {
+  font-size: 16px;
+}
+
+.card-title .hint {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+/* ============ 网格布局 ============ */
+.grid {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+@media (max-width: 1100px) {
+  .grid-3, .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+  .sidebar { width: 60px; }
+  .sidebar-header .subtitle, .nav-item span:not(.icon), .nav-item .badge, .sidebar-footer { display: none; }
+  .main { padding: 16px; }
+}
+
+/* ============ 倒计时卡片 ============ */
+.countdown-card {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.countdown-card.exam1::before { background: linear-gradient(90deg, var(--primary), var(--info)); }
+.countdown-card.exam2::before { background: linear-gradient(90deg, var(--accent), var(--danger)); }
+
+.countdown-card .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.countdown-card .exam-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.countdown-card .days {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  font-family: var(--mono);
+}
+
+.countdown-card.exam1 .days { color: var(--primary); }
+.countdown-card.exam2 .days { color: var(--accent); }
+
+.countdown-card .days-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.countdown-card .date {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+.countdown-card .edit-date {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: 1px solid var(--border-light);
+  color: var(--text-dim);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.countdown-card:hover .edit-date { opacity: 1; }
+.countdown-card .edit-date:hover { color: var(--text); border-color: var(--primary); }
+
+/* ============ 进度条 ============ */
+.progress-section {
+  margin-top: 14px;
+}
+
+.progress-item {
+  margin-bottom: 12px;
+}
+
+.progress-item:last-child { margin-bottom: 0; }
+
+.progress-item .head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.progress-item .head .name { color: var(--text); font-weight: 500; }
+.progress-item .head .pct { color: var(--text-muted); font-family: var(--mono); }
+.progress-item .head .pct.done { color: var(--success); }
+.progress-item .head .deadline { color: var(--text-dim); font-size: 11px; }
+
+.progress-bar {
+  height: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-dim), var(--primary));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.progress-bar .fill.warn { background: linear-gradient(90deg, var(--accent-dim), var(--accent)); }
+.progress-bar .fill.danger { background: linear-gradient(90deg, #c5545a, var(--danger)); }
+
+/* ============ 图表容器 ============ */
+.chart-container {
+  position: relative;
+  width: 100%;
+}
+
+.chart-container canvas {
+  display: block;
+  width: 100%;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.chart-legend .item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chart-legend .item .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ============ 积分卡片 ============ */
+.points-card {
+  background: linear-gradient(135deg, rgba(240,180,41,0.15), rgba(240,180,41,0.05));
+  border: 1px solid rgba(240,180,41,0.3);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+
+.points-card .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.points-card .value {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--accent);
+  font-family: var(--mono);
+  line-height: 1;
+}
+
+.points-card .unit {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.points-card .hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 10px;
+}
+
+/* ============ 表格 ============ */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table th {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+table tr:hover td {
+  background: var(--bg-hover);
+}
+
+table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============ 表单元素 ============ */
+.btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--primary);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: var(--bg);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  background: var(--primary-dim);
+}
+
+.btn.accent {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn.danger {
+  color: var(--danger);
+  border-color: var(--border-light);
+}
+
+.btn.danger:hover {
+  background: rgba(240,109,109,0.1);
+  border-color: var(--danger);
+}
+
+.btn.sm {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.btn.icon-btn {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.input, .select, .textarea {
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  color: var(--text);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: var(--font);
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ============ 状态标签 ============ */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag.todo { background: rgba(139,155,171,0.15); color: var(--text-muted); }
+.tag.doing { background: rgba(108,182,255,0.15); color: var(--info); }
+.tag.done { background: rgba(126,198,153,0.15); color: var(--success); }
+.tag.overdue { background: rgba(240,109,109,0.15); color: var(--danger); }
+.tag.buffer { background: rgba(232,197,71,0.15); color: var(--warning); }
+
+.tag.cat-beiti { background: rgba(108,182,255,0.15); color: var(--info); }
+.tag.cat-sixiu { background: rgba(183,148,244,0.15); color: var(--purple); }
+.tag.cat-xigai { background: rgba(183,148,244,0.12); color: #c4a3f7; }
+.tag.cat-jingji { background: rgba(240,180,41,0.15); color: var(--accent); }
+.tag.cat-kuaiji { background: rgba(78,201,176,0.15); color: var(--primary); }
+
+/* ============ 科目标签页 ============ */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 9px 16px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+  user-select: none;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+.tab .tag {
+  margin-left: 6px;
+  font-size: 10px;
+}
+
+/* ============ 缓冲/预警提示 ============ */
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.alert.buffer {
+  background: rgba(232,197,71,0.1);
+  border: 1px solid rgba(232,197,71,0.3);
+  color: var(--warning);
+}
+
+.alert.danger {
+  background: rgba(240,109,109,0.1);
+  border: 1px solid rgba(240,109,109,0.3);
+  color: var(--danger);
+}
+
+.alert.success {
+  background: rgba(126,198,153,0.1);
+  border: 1px solid rgba(126,198,153,0.3);
+  color: var(--success);
+}
+
+.alert.info {
+  background: rgba(108,182,255,0.1);
+  border: 1px solid rgba(108,182,255,0.3);
+  color: var(--info);
+}
+
+.alert .icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ============ 规则页 ============ */
+.rules-list {
+  list-style: none;
+  padding: 0;
+}
+
+.rules-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+}
+
+.rules-list li:last-child { border-bottom: none; }
+
+.rules-list .num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.rules-list .content h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.rules-list .content p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ============ 工具栏 ============ */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolbar .spacer { flex: 1; }
+
+/* ============ 空状态 ============ */
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+}
+
+.empty .icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.empty .text {
+  font-size: 13px;
+}
+
+/* ============ 模态框 ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal h3 {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.modal .form-group {
+  margin-bottom: 12px;
+}
+
+.modal .actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+/* ============ 统计数字 ============ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-box .num {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--primary);
+}
+
+.stat-box .num.accent { color: var(--accent); }
+.stat-box .num.danger { color: var(--danger); }
+.stat-box .num.info { color: var(--info); }
+
+.stat-box .label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ============ 录入区折叠 ============ */
+details.form-collapse {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+details.form-collapse summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+details.form-collapse summary::-webkit-details-marker { display: none; }
+
+details.form-collapse summary::before {
+  content: '+';
+  font-size: 16px;
+  color: var(--primary);
+  width: 16px;
+}
+
+details.form-collapse[open] summary::before { content: '−'; }
+
+details.form-collapse .inner {
+  padding: 0 14px 14px;
+}
+
+/* ============ 复选框样式 ============ */
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* ============ 文本工具 ============ */
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+.text-accent { color: var(--accent); }
+.text-primary { color: var(--primary); }
+.text-sm { font-size: 12px; }
+.text-xs { font-size: 11px; }
+.mono { font-family: var(--mono); }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.mb-2 { margin-bottom: 8px; }
+.flex { display: flex; }
+.flex-1 { flex: 1; }
+.gap-2 { gap: 8px; }
+.gap-4 { gap: 16px; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================
+   WorkBuddy 工作台 - 核心应用
+   单文件 SPA，localStorage 持久化，Canvas 手绘图表
+   ============================================================ */
+
+// ========== 全局状态与存储 ==========
+const STORE_KEY = 'workbuddy_workbench_v1';
+
+const DEFAULT_DATA = {
+  settings: {
+    exam1Date: '2026-09-19',  // 计算机二级（9月19-21日，以首日为倒计时节点）
+    exam1Name: '计算机二级MS Office',
+    exam2Date: '2026-10-24',  // 自考（10月24-25日，以首日为倒计时节点）
+    exam2Name: '自考四门统考',
+    points: 0,
+    startDate: new Date().toISOString().slice(0,10),
+  },
+  // 面板2：计算机二级任务（按周）
+  level2Tasks: [],
+  level2Errors: [],  // 错题台账
+  // 面板3：四门科目
+  subjects: {
+    sixiu:   { name: '思修', type: 'A', tasks: [] },      // 背诵
+    xigai:   { name: '习概', type: 'A', tasks: [] },      // 背诵
+    jingji:  { name: '经济法概论', type: 'B', tasks: [] }, // 框架刷题
+    kuaiji:  { name: '基础会计', type: 'B', tasks: [] },   // 框架刷题
+  },
+  // 面板4：运动记录
+  exercises: [],
+  // 面板5：积分流水
+  pointLogs: [],
+  // 时长记录（用于折线图）
+  studyLogs: [],  // {date, category, minutes}
+  // 周任务（用于仪表盘进度条，可从各面板自动汇总，也支持手动）
+};
+
+let DB = loadDB();
+let currentView = 'dashboard';
+let currentSubject = 'sixiu';
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      // 合并默认值，避免字段缺失
+      return deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
+    }
+  } catch(e) { console.warn('load failed', e); }
+  // 首次：注入示例任务
+  const data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  seedDemo(data);
+  return data;
+}
+
+function deepMerge(target, src) {
+  for (const k in src) {
+    if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) {
+      target[k] = deepMerge(target[k] || {}, src[k]);
+    } else {
+      target[k] = src[k];
+    }
+  }
+  return target;
+}
+
+function saveDB() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(DB));
+}
+
+// ========== 首次示例数据 ==========
+function seedDemo(data) {
+  // 计算机二级：从8月1号开始，每7天一周，Deadline为每周第7天
+  const week1Start = new Date(new Date().getFullYear(), 7, 1);  // 8月1日（月份0基）
+  const weeks = [
+    { name: '第1周：题库1-6套', deadline: fmt(addDays(week1Start, 6)) },     // 8.1-8.7
+    { name: '第2周：题库7-12套', deadline: fmt(addDays(week1Start, 13)) },    // 8.8-8.14
+    { name: '第3周：题库13-18套', deadline: fmt(addDays(week1Start, 20)) },   // 8.15-8.21
+    { name: '第4周：题库19-24套', deadline: fmt(addDays(week1Start, 27)) },   // 8.22-8.28
+  ];
+  weeks.forEach(w => {
+    data.level2Tasks.push({
+      id: uid(), name: w.name, deadline: w.deadline,
+      status: 'todo', errors: 0, notes: ''
+    });
+  });
+
+  // 思修背诵批次：9月启动简答背诵，每7天一批
+  const aug1 = new Date(new Date().getFullYear(), 7, 1);
+  const sixiuStart = addDays(aug1, 31);  // 9月1日
+  ['第一篇 理想信念','第二篇 爱国主义','第三篇 中国精神','第四篇 核心价值观','第五篇 道德修养','第六篇 法律基础'].forEach((n,i) => {
+    data.subjects.sixiu.tasks.push({
+      id: uid(), batch: n, deadline: fmt(addDays(sixiuStart, 7*(i+1)-1)),
+      status: 'todo', reviewDates: genReviewDates(addDays(sixiuStart,7*(i+1)-1)),
+      forgotList: ''
+    });
+  });
+  // 习概背诵批次：思修一轮后启动（约10月初），每7天一批
+  const xigaiStart = addDays(sixiuStart, 42);  // 思修6批后启动
+  ['第一章 习思想总论','第二章 中国梦','第三章 五位一体','第四章 四个全面','第五章 新发展理念','第六章 人类命运共同体'].forEach((n,i) => {
+    data.subjects.xigai.tasks.push({
+      id: uid(), batch: n, deadline: fmt(addDays(xigaiStart, 7*(i+1)-1)),
+      status: 'todo', reviewDates: genReviewDates(addDays(xigaiStart,7*(i+1)-1)),
+      forgotList: ''
+    });
+  });
+  // 经济法框架：8月开始，每周一章
+  ['第一章 经济法概述','第二章 公司法','第三章 合伙企业法','第四章 破产法','第五章 合同法','第六章 票据法','第七章 证券法','第八章 保险法'].forEach((n,i) => {
+    data.subjects.jingji.tasks.push({
+      id: uid(), chapter: n, deadline: fmt(addDays(aug1, 7*(i+1)-1)),
+      frameworkDone: 0, practiceTimes: 0, confused: ''
+    });
+  });
+  // 基础会计框架：8月开始，每周一章
+  ['第一章 总论','第二章 会计要素','第三章 复式记账','第四章 会计凭证','第五章 会计账簿','第六章 财务报表','第七章 账务处理程序','第八章 财产清查'].forEach((n,i) => {
+    data.subjects.kuaiji.tasks.push({
+      id: uid(), chapter: n, deadline: fmt(addDays(aug1, 7*(i+1)-1)),
+      frameworkDone: 0, practiceTimes: 0, confused: ''
+    });
+  });
+}
+
+// ========== 工具函数 ==========
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function fmt(d) { 
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function parse(s) { return new Date(s + 'T00:00:00'); }
+function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate()+n); return r; }
+function nextDay(d, fromDay, targetDay) {
+  // fromDay=0周日, 找下一个targetDay
+  const r = new Date(d);
+  const cur = r.getDay();
+  let diff = (targetDay - cur + 7) % 7;
+  if (diff === 0) diff = 7;
+  r.setDate(r.getDate() + diff);
+  return r;
+}
+function daysBetween(a, b) {
+  return Math.ceil((parse(b) - parse(a)) / 86400000);
+}
+function todayStr() { return fmt(new Date()); }
+
+// 艾宾浩斯复习日期：1,2,4,7,15天
+function genReviewDates(deadline) {
+  const base = new Date(deadline);
+  return [1,2,4,7,15].map(n => fmt(addDays(base, n)));
+}
+
+// ========== 渲染主框架 ==========
+const app = document.getElementById('app');
+
+function render() {
+  app.innerHTML = `
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"><span class="dot"></span> WorkBuddy</div>
+        <div class="subtitle">学习·运动管理工作台</div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-footer">
+        <div class="points-display">
+          <span>积分库存</span>
+          <span class="val">${DB.settings.points}</span>
+        </div>
+        <div class="streak-info" id="streakInfo"></div>
+        <div class="mt-2 text-xs">数据本地存储 · 刷新不丢失</div>
+      </div>
+    </aside>
+    <main class="main" id="main"></main>
+    <div class="modal-overlay" id="modal"></div>
+  `;
+  renderNav();
+  renderPage();
+}
+
+const NAV = [
+  { id: 'dashboard', icon: '📊', name: '总仪表盘', desc: '数据可视化核心' },
+  { id: 'level2', icon: '💻', name: '计算机二级', desc: '8月核心专项库' },
+  { id: 'subjects', icon: '📖', name: '自考四门', desc: '科目资料库' },
+  { id: 'exercise', icon: '🏋️', name: '运动记录', desc: '体态&出勤' },
+  { id: 'points', icon: '🎁', name: '积分奖励', desc: '休闲福利台账' },
+  { id: 'rules', icon: '📋', name: '工作台规则', desc: '反三分钟热度机制' },
+];
+
+function renderNav() {
+  const nav = document.getElementById('nav');
+  nav.innerHTML = NAV.map(n => `
+    <div class="nav-item ${currentView===n.id?'active':''}" data-view="${n.id}">
+      <span class="icon">${n.icon}</span>
+      <span>${n.name}</span>
+    </div>
+  `).join('');
+  nav.querySelectorAll('.nav-item').forEach(el => {
+    el.onclick = () => { currentView = el.dataset.view; render(); };
+  });
+  // 侧边栏连续停滞天数
+  renderStreak();
+}
+
+function renderStreak() {
+  const el = document.getElementById('streakInfo');
+  if (!el) return;
+  const stalled = computeStalledDays();
+  if (stalled >= 3) {
+    el.innerHTML = `<span style="color:var(--danger)">⚠ 连续停滞 ${stalled} 天</span>`;
+  } else {
+    el.innerHTML = `连续打卡 <span class="val">${computeStudyStreak()}</span> 天`;
+  }
+}
+
+// 计算最近连续学习天数
+function computeStudyStreak() {
+  const dates = new Set(DB.studyLogs.map(l => l.date));
+  let streak = 0;
+  let d = new Date();
+  while (true) {
+    const s = fmt(d);
+    if (dates.has(s)) { streak++; d = addDays(d, -1); }
+    else break;
+  }
+  return streak;
+}
+
+// 计算连续完全停滞天数（无学习记录、无运动记录）
+function computeStalledDays() {
+  const studyDates = new Set(DB.studyLogs.map(l => l.date));
+  const exDates = new Set(DB.exercises.map(e => e.date));
+  let stalled = 0;
+  let d = new Date();
+  // 第一次使用：从首次记录日开始计算，避免误报历史天
+  const allDates = [...studyDates, ...exDates].sort();
+  const startDate = allDates.length ? allDates[0] : fmt(new Date());
+  const today = fmt(new Date());
+  if (startDate === today) return 0; // 首次使用，不提示
+  for (let i = 0; i < 30; i++) {
+    const s = fmt(d);
+    if (!studyDates.has(s) && !exDates.has(s)) {
+      stalled++;
+      d = addDays(d, -1);
+    } else break;
+  }
+  return stalled;
+}
+
+function renderPage() {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  switch(currentView) {
+    case 'dashboard': main.appendChild(viewDashboard()); break;
+    case 'level2': main.appendChild(viewLevel2()); break;
+    case 'subjects': main.appendChild(viewSubjects()); break;
+    case 'exercise': main.appendChild(viewExercise()); break;
+    case 'points': main.appendChild(viewPoints()); break;
+    case 'rules': main.appendChild(viewRules()); break;
+  }
+}
+
+// ========== 页面头部组件 ==========
+function pageHeader(title, desc, actions='') {
+  const div = document.createElement('div');
+  div.className = 'page-header';
+  div.innerHTML = `<div class="actions">${actions}</div><h1>${title}</h1><div class="desc">${desc}</div>`;
+  return div;
+}
+
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+// ============================================================
+// 面板1：总仪表盘
+// ============================================================
+function viewDashboard() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(pageHeader('📊 总仪表盘', '所有数据自动汇总 · 学习与运动可视化'));
+
+  // 缓冲/预警提示
+  const stalled = computeStalledDays();
+  if (stalled >= 3) {
+    frag.appendChild(el('div', 'alert danger',
+      `<span class="icon">⚠️</span><div><strong>连续停滞 ${stalled} 天，触发复盘提醒</strong><br>允许调整任务量，不要直接放弃。回顾一下本周任务，适当减负后重启。</div>`));
+  }
+  // 检查今日是否为缓冲日（周日设为轻量日）
+  const today = new Date().getDay();
+  if (today === 0) {
+    frag.appendChild(el('div', 'alert buffer',
+      `<span class="icon">🌿</span><div><strong>今日为轻量缓冲日</strong>　不考核硬性任务，不计入摆烂。可以补录、复盘或休息。</div>`));
+  }
+  // 检查艾宾浩斯复习提醒
+  const reviews = getTodayReviews();
+  if (reviews.length > 0) {
+    frag.appendChild(el('div', 'alert info',
+      `<span class="icon">🔔</span><div><strong>今日有 ${reviews.length} 项艾宾浩斯复习任务</strong>　请到「自考四门」面板查看详情并完成复盘。</div>`));
+  }
+
+  // 倒计时卡片
+  const cdGrid = el('div', 'grid grid-2');
+  cdGrid.appendChild(countdownCard('exam1', DB.settings.exam1Name, DB.settings.exam1Date));
+  cdGrid.appendChild(countdownCard('exam2', DB.settings.exam2Name, DB.settings.exam2Date));
+  frag.appendChild(cdGrid);
+
+  // 周度任务进度 + 积分卡片
+  const midGrid = el('div', 'grid grid-3');
+  midGrid.appendChild(progressCard());
+  midGrid.appendChild(pointsCard());
+  frag.appendChild(midGrid);
+
+  // 图表区
+  const chartGrid = el('div', 'grid grid-2');
+  chartGrid.appendChild(studyLineChartCard());
+  chartGrid.appendChild(exerciseBarChartCard());
+  frag.appendChild(chartGrid);
+
+  return frag;
+}
+
+function countdownCard(type, name, date) {
+  const days = daysBetween(todayStr(), date);
+  const card = el('div', `countdown-card ${type}`);
+  card.innerHTML = `
+    <button class="edit-date" data-type="${type}">修改日期</button>
+    <div class="label">距离考试还有</div>
+    <div class="exam-name">${name}</div>
+    <div class="days">${days > 0 ? days : 0}</div>
+    <div class="days-label">天</div>
+    <div class="date">考试日期：${date} ${days < 0 ? '(已过)' : days === 0 ? '(今天)' : ''}</div>
+  `;
+  card.querySelector('.edit-date').onclick = () => editExamDate(type);
+  return card;
+}
+
+function editExamDate(type) {
+  const key = type === 'exam1' ? 'exam1Date' : 'exam2Date';
+  const nameKey = type === 'exam1' ? 'exam1Name' : 'exam2Name';
+  showModal(`
+    <h3>修改考试信息</h3>
+    <div class="form-group">
+      <label>考试名称</label>
+      <input class="input" id="m_name" value="${DB.settings[nameKey]}">
+    </div>
+    <div class="form-group">
+      <label>考试日期</label>
+      <input class="input" type="date" id="m_date" value="${DB.settings[key]}">
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn primary" onclick="saveExamDate('${type}')">保存</button>
+    </div>
+  `);
+}
+
+function saveExamDate(type) {
+  const key = type === 'exam1' ? 'exam1Date' : 'exam2Date';
+  const nameKey = type === 'exam1' ? 'exam1Name' : 'exam2Name';
+  DB.settings[nameKey] = document.getElementById('m_name').value.trim();
+  DB.settings[key] = document.getElementById('m_date').value;
+  saveDB(); closeModal(); render();
+}
+
+function progressCard() {
+  const card = el('div', 'card');
+  let html = `<div class="card-title"><span class="icon">📈</span>周度任务进度<span class="hint">按每周Deadline统计</span></div>`;
+  const items = collectWeeklyProgress();
+  if (items.length === 0) {
+    html += `<div class="empty"><div class="text">暂无任务</div></div>`;
+  } else {
+    html += '<div class="progress-section">';
+    items.forEach(it => {
+      const cls = it.pct >= 100 ? 'done' : it.overdue ? 'danger' : it.warn ? 'warn' : '';
+      const fillCls = it.pct >= 100 ? '' : it.overdue ? 'danger' : it.warn ? 'warn' : '';
+      html += `
+        <div class="progress-item">
+          <div class="head">
+            <span class="name">${it.name}</span>
+            <span><span class="pct ${cls}">${it.pct}%</span> <span class="deadline">· ${it.deadline}</span></span>
+          </div>
+          <div class="progress-bar"><div class="fill ${fillCls}" style="width:${Math.min(it.pct,100)}%"></div></div>
+        </div>`;
+    });
+    html += '</div>';
+  }
+  card.innerHTML = html;
+  return card;
+}
+
+// 汇总各面板本周/近期任务完成进度
+function collectWeeklyProgress() {
+  const items = [];
+  // 二级任务
+  const l2 = DB.level2Tasks;
+  if (l2.length) {
+    const done = l2.filter(t => t.status === 'done').length;
+    const next = l2.find(t => t.status !== 'done') || l2[l2.length-1];
+    items.push({
+      name: '计算机二级刷题',
+      pct: Math.round(done / l2.length * 100),
+      deadline: next ? next.deadline : '—',
+      warn: next && daysBetween(todayStr(), next.deadline) <= 3 && next.status !== 'done',
+      overdue: next && daysBetween(todayStr(), next.deadline) < 0 && next.status !== 'done',
+    });
+  }
+  // 四门科目
+  Object.entries(DB.subjects).forEach(([k, s]) => {
+    const tasks = s.tasks;
+    if (!tasks.length) return;
+    let done, total, next;
+    if (s.type === 'A') {
+      done = tasks.filter(t => t.status === 'done').length;
+      total = tasks.length;
+      next = tasks.find(t => t.status !== 'done') || tasks[tasks.length-1];
+      items.push({
+        name: `${s.name}（背诵）`,
+        pct: Math.round(done/total*100),
+        deadline: next ? next.deadline : '—',
+        warn: next && daysBetween(todayStr(), next.deadline) <= 3 && next.status !== 'done',
+        overdue: next && daysBetween(todayStr(), next.deadline) < 0 && next.status !== 'done',
+      });
+    } else {
+      const doneFw = tasks.filter(t => t.frameworkDone >= 100).length;
+      next = tasks.find(t => t.frameworkDone < 100) || tasks[tasks.length-1];
+      items.push({
+        name: `${s.name}（框架）`,
+        pct: Math.round(doneFw/tasks.length*100),
+        deadline: next ? next.deadline : '—',
+        warn: next && daysBetween(todayStr(), next.deadline) <= 3 && next.frameworkDone < 100,
+        overdue: next && daysBetween(todayStr(), next.deadline) < 0 && next.frameworkDone < 100,
+      });
+    }
+  });
+  return items;
+}
+
+function pointsCard() {
+  const card = el('div', 'points-card');
+  card.innerHTML = `
+    <div class="label">积分库存</div>
+    <div class="value">${DB.settings.points}</div>
+    <div class="unit">分</div>
+    <div class="hint">完成任务 +分 · 兑换福利 -分<br>点击「积分奖励」面板管理</div>
+  `;
+  card.onclick = () => { currentView = 'points'; render(); };
+  card.style.cursor = 'pointer';
+  return card;
+}
+
+// 时长分类折线图
+function studyLineChartCard() {
+  const card = el('div', 'card');
+  card.innerHTML = `
+    <div class="card-title"><span class="icon">📉</span>学习时长分类折线图<span class="hint">近14天</span></div>
+    <div class="chart-container"><canvas id="studyChart" height="220"></canvas></div>
+    <div class="chart-legend" id="studyLegend"></div>
+  `;
+  setTimeout(drawStudyChart, 0);
+  return card;
+}
+
+const STUDY_CATEGORIES = [
+  { key: '二级刷题', color: '#4ec9b0' },
+  { key: '思修背诵', color: '#b794f4' },
+  { key: '习概背诵', color: '#c4a3f7' },
+  { key: '经济法框架刷题', color: '#f0b429' },
+  { key: '基础会计框架刷题', color: '#6cb6ff' },
+];
+
+function drawStudyChart() {
+  const canvas = document.getElementById('studyChart');
+  if (!canvas) return;
+  // 收集近14天数据
+  const days = [];
+  for (let i = 13; i >= 0; i--) days.push(fmt(addDays(new Date(), -i)));
+  const series = STUDY_CATEGORIES.map(cat => ({
+    ...cat,
+    data: days.map(d => {
+      const logs = DB.studyLogs.filter(l => l.date === d && l.category === cat.key);
+      return logs.reduce((s,l) => s + (l.minutes||0), 0);
+    })
+  }));
+  drawLineChart(canvas, days, series, '分钟');
+  // 图例
+  const legend = document.getElementById('studyLegend');
+  legend.innerHTML = series.map(s => `
+    <div class="item"><div class="swatch" style="background:${s.color}"></div>${s.key}</div>
+  `).join('');
+}
+
+// 运动出勤周柱状图
+function exerciseBarChartCard() {
+  const card = el('div', 'card');
+  card.innerHTML = `
+    <div class="card-title"><span class="icon">📊</span>运动出勤率周柱状图<span class="hint">近8周</span></div>
+    <div class="chart-container"><canvas id="exChart" height="220"></canvas></div>
+    <div class="chart-legend">
+      <div class="item"><div class="swatch" style="background:#7ec699"></div>运动完成天数</div>
+      <div class="item"><div class="swatch" style="background:#4ec9b0"></div>学习任务完成率</div>
+    </div>
+  `;
+  setTimeout(drawExChart, 0);
+  return card;
+}
+
+function drawExChart() {
+  const canvas = document.getElementById('exChart');
+  if (!canvas) return;
+  // 近8周，每周运动天数
+  const weeks = [];
+  const today = new Date();
+  for (let i = 7; i >= 0; i--) {
+    const end = addDays(today, -i*7);
+    const start = addDays(end, -6);
+    const exDays = DB.exercises.filter(e => {
+      const d = parse(e.date);
+      return d >= start && d <= end && e.done;
+    }).length;
+    // 学习任务完成率（本周deadline内的任务）
+    const weekTasks = [];
+    DB.level2Tasks.forEach(t => {
+      const d = parse(t.deadline);
+      if (d >= start && d <= end) weekTasks.push(t);
+    });
+    Object.values(DB.subjects).forEach(s => {
+      s.tasks.forEach(t => {
+        const d = parse(t.deadline);
+        if (d >= start && d <= end) weekTasks.push(t);
+      });
+    });
+    let studyRate = 0;
+    if (weekTasks.length) {
+      const done = weekTasks.filter(t => t.status === 'done' || (t.frameworkDone !== undefined && t.frameworkDone >= 100)).length;
+      studyRate = Math.round(done/weekTasks.length*100/100*7); // 转成0-7刻度对比
+    }
+    weeks.push({
+      label: `${start.getMonth()+1}/${start.getDate()}`,
+      exDays,
+      studyRate
+    });
+  }
+  drawBarChart(canvas, weeks);
+}
+
+// 通用折线图绘制
+function drawLineChart(canvas, labels, series, unit) {
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.offsetWidth, h = 220;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,w,h);
+
+  const padL = 36, padR = 12, padT = 12, padB = 28;
+  const cw = w - padL - padR, ch = h - padT - padB;
+
+  const allVals = series.flatMap(s => s.data);
+  const maxVal = Math.max(60, ...allVals, 30);
+  const niceMax = Math.ceil(maxVal/30)*30;
+
+  // 网格 + Y轴
+  ctx.strokeStyle = '#2d3845';
+  ctx.fillStyle = '#5a6878';
+  ctx.font = '10px sans-serif';
+  ctx.lineWidth = 1;
+  const ySteps = 4;
+  for (let i = 0; i <= ySteps; i++) {
+    const y = padT + ch * (1 - i/ySteps);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w-padR, y); ctx.stroke();
+    ctx.fillText(Math.round(niceMax*i/ySteps) + '', 4, y+3);
+  }
+
+  // X轴标签
+  ctx.fillStyle = '#5a6878';
+  labels.forEach((lb, i) => {
+    const x = padL + cw * i/(labels.length-1);
+    if (i % 2 === 0) ctx.fillText(lb.slice(5), x-12, h-8);
+  });
+
+  // 每条线
+  series.forEach(s => {
+    if (s.data.every(v => v === 0)) return; // 跳过全0
+    ctx.strokeStyle = s.color;
+    ctx.fillStyle = s.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    s.data.forEach((v, i) => {
+      const x = padL + cw * i/(labels.length-1);
+      const y = padT + ch * (1 - v/niceMax);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    // 点
+    s.data.forEach((v, i) => {
+      const x = padL + cw * i/(labels.length-1);
+      const y = padT + ch * (1 - v/niceMax);
+      ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI*2); ctx.fill();
+    });
+  });
+}
+
+// 通用柱状图
+function drawBarChart(canvas, weeks) {
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.offsetWidth, h = 220;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,w,h);
+
+  const padL = 36, padR = 12, padT = 12, padB = 28;
+  const cw = w - padL - padR, ch = h - padT - padB;
+  const maxY = 7;
+
+  ctx.strokeStyle = '#2d3845';
+  ctx.fillStyle = '#5a6878';
+  ctx.font = '10px sans-serif';
+  for (let i = 0; i <= 7; i++) {
+    const y = padT + ch * (1 - i/7);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w-padR, y); ctx.stroke();
+    if (i % 2 === 0) ctx.fillText(i + '', 4, y+3);
+  }
+
+  const groupW = cw / weeks.length;
+  const barW = groupW * 0.32;
+  weeks.forEach((wk, i) => {
+    const cx = padL + groupW * i + groupW/2;
+    // 运动天数
+    const h1 = ch * wk.exDays / 7;
+    ctx.fillStyle = '#7ec699';
+    ctx.fillRect(cx - barW - 2, padT + ch - h1, barW, h1);
+    // 学习完成率（0-7刻度）
+    const h2 = ch * wk.studyRate / 7;
+    ctx.fillStyle = '#4ec9b0';
+    ctx.fillRect(cx + 2, padT + ch - h2, barW, h2);
+    // 标签
+    ctx.fillStyle = '#5a6878';
+    ctx.fillText(wk.label, cx-14, h-8);
+  });
+}
+
+// 获取今日艾宾浩斯复习任务
+function getTodayReviews() {
+  const today = todayStr();
+  const reviews = [];
+  Object.entries(DB.subjects).forEach(([k, s]) => {
+    if (s.type !== 'A') return;
+    s.tasks.forEach(t => {
+      if (t.reviewDates && t.reviewDates.includes(today) && t.status !== 'done') {
+        reviews.push({ subject: s.name, ...t });
+      }
+    });
+  });
+  return reviews;
+}
+
+// ============================================================
+// 面板2：计算机二级专项库
+// ============================================================
+function viewLevel2() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(pageHeader('💻 计算机二级专项库',
+    '8月核心板块 · 按周划分任务 · 每周一个Deadline · 目标日均1套题'));
+
+  // 统计
+  const total = DB.level2Tasks.length;
+  const done = DB.level2Tasks.filter(t => t.status === 'done').length;
+  const totalErrors = DB.level2Tasks.reduce((s,t) => s + (t.errors||0), 0);
+  const statDiv = el('div', 'stat-grid');
+  statDiv.innerHTML = `
+    <div class="stat-box"><div class="num">${done}/${total}</div><div class="label">周任务完成</div></div>
+    <div class="stat-box"><div class="num accent">${totalErrors}</div><div class="label">累计错题数</div></div>
+    <div class="stat-box"><div class="num info">${DB.level2Errors.length}</div><div class="label">错题台账条目</div></div>
+    <div class="stat-box"><div class="num danger">${DB.level2Tasks.filter(t=>t.status!=='done'&&daysBetween(todayStr(),t.deadline)<0).length}</div><div class="label">逾期任务</div></div>
+  `;
+  frag.appendChild(statDiv);
+
+  // 任务列表卡片
+  const card = el('div', 'card');
+  card.innerHTML = `
+    <div class="card-title">
+      <span class="icon">📋</span>周任务列表
+      <span class="hint">每周日为Deadline节点</span>
+      <button class="btn primary sm" id="addL2Btn" style="margin-left:auto">+ 新增任务</button>
+    </div>
+    <div class="table-wrap" id="l2Table"></div>
+  `;
+  frag.appendChild(card);
+
+  // 错题台账
+  const errCard = el('div', 'card');
+  errCard.innerHTML = `
+    <div class="card-title">
+      <span class="icon">📝</span>二级错题台账
+      <span class="hint">9月冲刺优先复盘</span>
+      <button class="btn sm" id="addErrBtn" style="margin-left:auto">+ 记录错题</button>
+    </div>
+    <div id="errTable"></div>
+  `;
+  frag.appendChild(errCard);
+
+  setTimeout(() => {
+    renderL2Table();
+    renderErrTable();
+    document.getElementById('addL2Btn').onclick = () => editL2Task();
+    document.getElementById('addErrBtn').onclick = () => editError();
+  }, 0);
+
+  return frag;
+}
+
+function renderL2Table() {
+  const wrap = document.getElementById('l2Table');
+  if (!DB.level2Tasks.length) {
+    wrap.innerHTML = `<div class="empty"><div class="icon">📋</div><div class="text">暂无任务，点击右上角新增</div></div>`;
+    return;
+  }
+  wrap.innerHTML = `
+    <table>
+      <thead><tr>
+        <th>任务名称</th><th>截止日期</th><th>剩余</th><th>状态</th><th>错题数</th><th>难点备注</th><th>操作</th>
+      </tr></thead>
+      <tbody>
+        ${DB.level2Tasks.map(t => {
+          const left = daysBetween(todayStr(), t.deadline);
+          const leftCls = left < 0 && t.status !== 'done' ? 'text-danger' : left <= 3 && t.status !== 'done' ? 'text-accent' : 'text-muted';
+          const leftStr = t.status === 'done' ? '—' : left < 0 ? `逾期${-left}天` : `${left}天`;
+          return `<tr>
+            <td>${esc(t.name)}</td>
+            <td class="mono">${t.deadline}</td>
+            <td class="${leftCls} mono">${leftStr}</td>
+            <td>${statusTag(t.status)}</td>
+            <td class="mono">${t.errors||0}</td>
+            <td class="text-sm text-muted">${esc(t.notes||'—')}</td>
+            <td>
+              <button class="btn icon-btn" onclick="toggleL2Status('${t.id}')" title="切换完成状态">✓</button>
+              <button class="btn icon-btn" onclick="editL2Task('${t.id}')" title="编辑">✎</button>
+              <button class="btn icon-btn danger" onclick="delL2('${t.id}')" title="删除">✕</button>
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function statusTag(s) {
+  const map = { todo: ['待开始','todo'], doing: ['进行中','doing'], done: ['已完成','done'] };
+  const [txt, cls] = map[s] || map.todo;
+  return `<span class="tag ${cls}">${txt}</span>`;
+}
+
+function toggleL2Status(id) {
+  const t = DB.level2Tasks.find(x => x.id === id);
+  if (!t) return;
+  if (t.status === 'done') {
+    t.status = 'todo';
+    DB.settings.points = Math.max(0, DB.settings.points - 10);
+  } else {
+    t.status = 'done';
+    DB.settings.points += 10;
+    DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 10, reason: `完成二级任务：${t.name}` });
+  }
+  saveDB(); render();
+}
+
+function editL2Task(id) {
+  const t = id ? DB.level2Tasks.find(x => x.id === id) : { name:'', deadline: fmt(addDays(new Date(),7)), status:'todo', errors:0, notes:'' };
+  showModal(`
+    <h3>${id?'编辑任务':'新增任务'}</h3>
+    <div class="form-group"><label>任务名称</label><input class="input" id="m_name" value="${esc(t.name)}" placeholder="如：第1周：题库1-6套"></div>
+    <div class="form-group"><label>截止日期（每周日为节点）</label><input class="input" type="date" id="m_deadline" value="${t.deadline}"></div>
+    <div class="form-group"><label>完成状态</label>
+      <select class="select" id="m_status">
+        <option value="todo" ${t.status==='todo'?'selected':''}>待开始</option>
+        <option value="doing" ${t.status==='doing'?'selected':''}>进行中</option>
+        <option value="done" ${t.status==='done'?'selected':''}>已完成</option>
+      </select>
+    </div>
+    <div class="form-group"><label>错题数量</label><input class="input" type="number" id="m_errors" value="${t.errors||0}" min="0"></div>
+    <div class="form-group"><label>难点备注</label><textarea class="textarea" id="m_notes" placeholder="Excel函数、排版难点等">${esc(t.notes||'')}</textarea></div>
+    <div class="actions">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn primary" onclick="saveL2Task('${id||''}')">保存</button>
+    </div>
+  `);
+}
+
+function saveL2Task(id) {
+  const data = {
+    name: document.getElementById('m_name').value.trim(),
+    deadline: document.getElementById('m_deadline').value,
+    status: document.getElementById('m_status').value,
+    errors: parseInt(document.getElementById('m_errors').value) || 0,
+    notes: document.getElementById('m_notes').value.trim(),
+  };
+  if (!data.name) { alert('请输入任务名称'); return; }
+  if (id) {
+    const t = DB.level2Tasks.find(x => x.id === id);
+    const wasDone = t.status === 'done';
+    Object.assign(t, data);
+    // 状态变更处理积分
+    if (!wasDone && data.status === 'done') {
+      DB.settings.points += 10;
+      DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 10, reason: `完成二级任务：${data.name}` });
+    } else if (wasDone && data.status !== 'done') {
+      DB.settings.points = Math.max(0, DB.settings.points - 10);
+    }
+  } else {
+    DB.level2Tasks.push({ id: uid(), ...data });
+    if (data.status === 'done') {
+      DB.settings.points += 10;
+      DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 10, reason: `完成二级任务：${data.name}` });
+    }
+  }
+  saveDB(); closeModal(); render();
+}
+
+function delL2(id) {
+  if (!confirm('确认删除该任务？')) return;
+  DB.level2Tasks = DB.level2Tasks.filter(x => x.id !== id);
+  saveDB(); render();
+}
+
+function renderErrTable() {
+  const wrap = document.getElementById('errTable');
+  if (!DB.level2Errors.length) {
+    wrap.innerHTML = `<div class="empty"><div class="icon">📝</div><div class="text">暂无错题记录</div></div>`;
+    return;
+  }
+  wrap.innerHTML = `
+    <table>
+      <thead><tr><th>日期</th><th>题套</th><th>知识点/坑点</th><th>类型</th><th>掌握状态</th><th>操作</th></tr></thead>
+      <tbody>
+        ${DB.level2Errors.map(e => `<tr>
+          <td class="mono">${e.date}</td>
+          <td>${esc(e.set)}</td>
+          <td>${esc(e.point)}</td>
+          <td><span class="tag cat-beiti">${esc(e.type||'坑点')}</span></td>
+          <td>${e.mastered ? '<span class="tag done">已掌握</span>' : '<span class="tag todo">待复盘</span>'}</td>
+          <td>
+            <button class="btn icon-btn" onclick="toggleErrMastered('${e.id}')" title="切换掌握状态">✓</button>
+            <button class="btn icon-btn" onclick="editError('${e.id}')" title="编辑">✎</button>
+            <button class="btn icon-btn danger" onclick="delErr('${e.id}')" title="删除">✕</button>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function editError(id) {
+  const e = id ? DB.level2Errors.find(x => x.id === id) : { date: todayStr(), set:'', point:'', type:'', mastered:false };
+  showModal(`
+    <h3>${id?'编辑错题':'记录错题'}</h3>
+    <div class="form-group"><label>日期</label><input class="input" type="date" id="m_date" value="${e.date}"></div>
+    <div class="form-group"><label>题套</label><input class="input" id="m_set" value="${esc(e.set)}" placeholder="如：第3套"></div>
+    <div class="form-group"><label>知识点/坑点</label><textarea class="textarea" id="m_point" placeholder="Excel函数、排版难点等">${esc(e.point)}</textarea></div>
+    <div class="form-group"><label>类型</label>
+      <select class="select" id="m_type">
+        <option value="坑点" ${e.type==='坑点'?'selected':''}>坑点</option>
+        <option value="Excel函数" ${e.type==='Excel函数'?'selected':''}>Excel函数</option>
+        <option value="排版难点" ${e.type==='排版难点'?'selected':''}>排版难点</option>
+        <option value="Word操作" ${e.type==='Word操作'?'selected':''}>Word操作</option>
+        <option value="PPT操作" ${e.type==='PPT操作'?'selected':''}>PPT操作</option>
+      </select>
+    </div>
+    <div class="form-group"><label><input type="checkbox" id="m_mastered" ${e.mastered?'checked':''}> 已掌握</label></div>
+    <div class="actions">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn primary" onclick="saveError('${id||''}')">保存</button>
+    </div>
+  `);
+}
+
+function saveError(id) {
+  const data = {
+    date: document.getElementById('m_date').value,
+    set: document.getElementById('m_set').value.trim(),
+    point: document.getElementById('m_point').value.trim(),
+    type: document.getElementById('m_type').value,
+    mastered: document.getElementById('m_mastered').checked,
+  };
+  if (!data.point) { alert('请输入知识点'); return; }
+  if (id) {
+    Object.assign(DB.level2Errors.find(x => x.id === id), data);
+  } else {
+    DB.level2Errors.unshift({ id: uid(), ...data });
+  }
+  saveDB(); closeModal(); render();
+}
+
+function toggleErrMastered(id) {
+  const e = DB.level2Errors.find(x => x.id === id);
+  e.mastered = !e.mastered;
+  saveDB(); render();
+}
+
+function delErr(id) {
+  if (!confirm('确认删除？')) return;
+  DB.level2Errors = DB.level2Errors.filter(x => x.id !== id);
+  saveDB(); render();
+}
+
+// ============================================================
+// 面板3：自考四门科目资料库
+// ============================================================
+function viewSubjects() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(pageHeader('📖 自考四门科目资料库',
+    'A类背诵科目（思修·习概）+ B类框架刷题科目（经济法·基础会计）'));
+
+  // 节奏提示
+  frag.appendChild(el('div', 'alert info',
+    `<span class="icon">📅</span><div><strong>四门科目复习节奏</strong><br>
+    8月：零散刷选择题，搭建初步框架｜9月：思修启动简答背诵，同步梳理经济法、基础会计框架｜思修一轮后开启习概｜10月：四科合并复盘+真题模拟</div>`));
+
+  // 科目Tab
+  const tabs = el('div', 'tabs');
+  tabs.innerHTML = Object.entries(DB.subjects).map(([k, s]) => {
+    const typeTag = s.type === 'A' ? '背诵' : '框架';
+    return `<div class="tab ${currentSubject===k?'active':''}" data-k="${k}">${s.name}<span class="tag">${typeTag}</span></div>`;
+  }).join('');
+  frag.appendChild(tabs);
+  tabs.querySelectorAll('.tab').forEach(t => {
+    t.onclick = () => { currentSubject = t.dataset.k; render(); };
+  });
+
+  const sub = DB.subjects[currentSubject];
+  if (sub.type === 'A') {
+    frag.appendChild(subjectACard(sub));
+  } else {
+    frag.appendChild(subjectBCard(sub));
+  }
+  return frag;
+}
+
+// A类背诵科目
+function subjectACard(sub) {
+  const card = el('div', 'card');
+  const today = todayStr();
+  const reviews = sub.tasks.filter(t => t.reviewDates && t.reviewDates.includes(today) && t.status !== 'done');
+
+  let html = `
+    <div class="card-title">
+      <span class="icon">🧠</span>${sub.name} · 背诵批次管理
+      <span class="hint">简答为重 · 艾宾浩斯复习</span>
+      <button class="btn primary sm" id="addSubjBtn" style="margin-left:auto">+ 新增批次</button>
+    </div>
+  `;
+  if (reviews.length) {
+    html += `<div class="alert buffer" style="margin-bottom:14px"><span class="icon">🔔</span><div>今日有 ${reviews.length} 项艾宾浩斯复习任务，请完成复盘</div></div>`;
+  }
+  if (!sub.tasks.length) {
+    html += `<div class="empty"><div class="icon">🧠</div><div class="text">暂无背诵批次</div></div>`;
+  } else {
+    html += `<div class="table-wrap"><table>
+      <thead><tr><th>背诵批次</th><th>截止日期</th><th>剩余</th><th>状态</th><th>下次复习</th><th>易遗忘简答</th><th>操作</th></tr></thead>
+      <tbody>`;
+    sub.tasks.forEach(t => {
+      const left = daysBetween(today, t.deadline);
+      const leftCls = left < 0 && t.status !== 'done' ? 'text-danger' : left <= 3 && t.status !== 'done' ? 'text-accent' : 'text-muted';
+      const leftStr = t.status === 'done' ? '—' : left < 0 ? `逾期${-left}天` : `${left}天`;
+      const nextReview = (t.reviewDates||[]).find(d => d >= today) || '—';
+      html += `<tr>
+        <td>${esc(t.batch)}</td>
+        <td class="mono">${t.deadline}</td>
+        <td class="${leftCls} mono">${leftStr}</td>
+        <td>${statusTag(t.status)}</td>
+        <td class="mono ${nextReview===today?'text-accent':''}">${nextReview}${nextReview===today?' (今天)':''}</td>
+        <td class="text-sm text-muted">${esc(t.forgotList||'—')}</td>
+        <td>
+          <button class="btn icon-btn" onclick="toggleSubjAStatus('${t.id}')" title="切换完成">✓</button>
+          <button class="btn icon-btn" onclick="editSubjA('${t.id}')" title="编辑">✎</button>
+          <button class="btn icon-btn danger" onclick="delSubjA('${t.id}')" title="删除">✕</button>
+        </td>
+      </tr>`;
+    });
+    html += `</tbody></table></div>`;
+
+    // 复习日期详情
+    html += `<details class="form-collapse mt-4"><summary>查看艾宾浩斯复习日期表</summary><div class="inner mt-2">`;
+    html += `<table><thead><tr><th>批次</th><th>截止</th><th>第1天</th><th>第2天</th><th>第4天</th><th>第7天</th><th>第15天</th></tr></thead><tbody>`;
+    sub.tasks.forEach(t => {
+      const rd = t.reviewDates || [];
+      html += `<tr><td>${esc(t.batch)}</td><td class="mono">${t.deadline}</td>${rd.map(d => `<td class="mono ${d===today?'text-accent':''}">${d===today?d+'★':d}</td>`).join('')}</tr>`;
+    });
+    html += `</tbody></table></div></details>`;
+  }
+  card.innerHTML = html;
+  setTimeout(() => {
+    const btn = document.getElementById('addSubjBtn');
+    if (btn) btn.onclick = () => editSubjA();
+  }, 0);
+  return card;
+}
+
+function toggleSubjAStatus(id) {
+  const sub = DB.subjects[currentSubject];
+  const t = sub.tasks.find(x => x.id === id);
+  if (!t) return;
+  if (t.status === 'done') {
+    t.status = 'todo';
+    DB.settings.points = Math.max(0, DB.settings.points - 15);
+  } else {
+    t.status = 'done';
+    DB.settings.points += 15;
+    DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 15, reason: `完成${sub.name}背诵：${t.batch}` });
+  }
+  saveDB(); render();
+}
+
+function editSubjA(id) {
+  const sub = DB.subjects[currentSubject];
+  const t = id ? sub.tasks.find(x => x.id === id) : { batch:'', deadline: fmt(addDays(new Date(),7)), status:'todo', reviewDates: [], forgotList:'' };
+  const rdStr = (t.reviewDates||[]).join(', ');
+  showModal(`
+    <h3>${id?'编辑背诵批次':'新增背诵批次'} - ${sub.name}</h3>
+    <div class="form-group"><label>背诵批次</label><input class="input" id="m_batch" value="${esc(t.batch)}" placeholder="如：第一篇 理想信念"></div>
+    <div class="form-group"><label>截止日期</label><input class="input" type="date" id="m_deadline" value="${t.deadline}"></div>
+    <div class="form-group"><label>完成状态</label>
+      <select class="select" id="m_status">
+        <option value="todo" ${t.status==='todo'?'selected':''}>待开始</option>
+        <option value="doing" ${t.status==='doing'?'selected':''}>进行中</option>
+        <option value="done" ${t.status==='done'?'selected':''}>已完成</option>
+      </select>
+    </div>
+    <div class="form-group"><label>艾宾浩斯复习日期（留空自动生成：1/2/4/7/15天）</label><input class="input" id="m_review" value="${rdStr}" placeholder="自动生成，也可手动修改，逗号分隔"></div>
+    <div class="form-group"><label>容易遗忘简答清单</label><textarea class="textarea" id="m_forgot" placeholder="记录易忘简答题">${esc(t.forgotList||'')}</textarea></div>
+    <div class="actions">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn primary" onclick="saveSubjA('${id||''}')">保存</button>
+    </div>
+  `);
+}
+
+function saveSubjA(id) {
+  const sub = DB.subjects[currentSubject];
+  const deadline = document.getElementById('m_deadline').value;
+  const reviewRaw = document.getElementById('m_review').value.trim();
+  let reviewDates = reviewRaw ? reviewRaw.split(/[,，]/).map(s=>s.trim()).filter(Boolean) : genReviewDates(parse(deadline));
+  const data = {
+    batch: document.getElementById('m_batch').value.trim(),
+    deadline,
+    status: document.getElementById('m_status').value,
+    reviewDates,
+    forgotList: document.getElementById('m_forgot').value.trim(),
+  };
+  if (!data.batch) { alert('请输入批次名称'); return; }
+  if (id) {
+    const t = sub.tasks.find(x => x.id === id);
+    const wasDone = t.status === 'done';
+    Object.assign(t, data);
+    if (!wasDone && data.status === 'done') {
+      DB.settings.points += 15;
+      DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 15, reason: `完成${sub.name}背诵：${data.batch}` });
+    } else if (wasDone && data.status !== 'done') {
+      DB.settings.points = Math.max(0, DB.settings.points - 15);
+    }
+  } else {
+    sub.tasks.push({ id: uid(), ...data });
+    if (data.status === 'done') {
+      DB.settings.points += 15;
+      DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 15, reason: `完成${sub.name}背诵：${data.batch}` });
+    }
+  }
+  saveDB(); closeModal(); render();
+}
+
+function delSubjA(id) {
+  if (!confirm('确认删除？')) return;
+  DB.subjects[currentSubject].tasks = DB.subjects[currentSubject].tasks.filter(x => x.id !== id);
+  saveDB(); render();
+}
+
+// B类框架刷题科目
+function subjectBCard(sub) {
+  const card = el('div', 'card');
+  let html = `
+    <div class="card-title">
+      <span class="icon">🗂️</span>${sub.name} · 章节框架刷题
+      <span class="hint">重心：思维导图+选择题 · 简答只收高频考题</span>
+      <button class="btn primary sm" id="addChapBtn" style="margin-left:auto">+ 新增章节</button>
+    </div>
+    <div class="alert info" style="margin-bottom:14px"><span class="icon">💡</span><div><strong>策略提示</strong>　不用大批量背诵简答，重心放在搭建章节思维导图+选择题刷题。简答只收集历年高频考题，选择性背诵，降低记忆压力。</div></div>
+  `;
+  if (!sub.tasks.length) {
+    html += `<div class="empty"><div class="icon">🗂️</div><div class="text">暂无章节</div></div>`;
+  } else {
+    html += `<div class="table-wrap"><table>
+      <thead><tr><th>章节名称</th><th>截止日期</th><th>剩余</th><th>框架完成度</th><th>刷题次数</th><th>易混淆考点</th><th>操作</th></tr></thead>
+      <tbody>`;
+    sub.tasks.forEach(t => {
+      const left = daysBetween(todayStr(), t.deadline);
+      const leftCls = left < 0 && t.frameworkDone < 100 ? 'text-danger' : left <= 3 && t.frameworkDone < 100 ? 'text-accent' : 'text-muted';
+      const leftStr = t.frameworkDone >= 100 ? '—' : left < 0 ? `逾期${-left}天` : `${left}天`;
+      const fwCls = t.frameworkDone >= 100 ? 'done' : '';
+      html += `<tr>
+        <td>${esc(t.chapter)}</td>
+        <td class="mono">${t.deadline}</td>
+        <td class="${leftCls} mono">${leftStr}</td>
+        <td>
+          <div class="flex items-center gap-2">
+            <div class="progress-bar" style="flex:1;min-width:60px"><div class="fill ${t.frameworkDone>=100?'':'warn'}" style="width:${t.frameworkDone}%"></div></div>
+            <span class="text-xs mono ${fwCls}">${t.frameworkDone}%</span>
+          </div>
+        </td>
+        <td class="mono">${t.practiceTimes||0}</td>
+        <td class="text-sm text-muted">${esc(t.confused||'—')}</td>
+        <td>
+          <button class="btn icon-btn" onclick="editSubjB('${t.id}')" title="编辑">✎</button>
+          <button class="btn icon-btn" onclick="practiceSubjB('${t.id}')" title="刷题+1">+1</button>
+          <button class="btn icon-btn danger" onclick="delSubjB('${t.id}')" title="删除">✕</button>
+        </td>
+      </tr>`;
+    });
+    html += `</tbody></table></div>`;
+  }
+  card.innerHTML = html;
+  setTimeout(() => {
+    const btn = document.getElementById('addChapBtn');
+    if (btn) btn.onclick = () => editSubjB();
+  }, 0);
+  return card;
+}
+
+function editSubjB(id) {
+  const sub = DB.subjects[currentSubject];
+  const t = id ? sub.tasks.find(x => x.id === id) : { chapter:'', deadline: fmt(addDays(new Date(),7)), frameworkDone:0, practiceTimes:0, confused:'' };
+  showModal(`
+    <h3>${id?'编辑章节':'新增章节'} - ${sub.name}</h3>
+    <div class="form-group"><label>章节名称</label><input class="input" id="m_chapter" value="${esc(t.chapter)}" placeholder="如：第一章 经济法概述"></div>
+    <div class="form-group"><label>截止日期</label><input class="input" type="date" id="m_deadline" value="${t.deadline}"></div>
+    <div class="form-group"><label>框架整理完成度（0-100）</label><input class="input" type="number" id="m_fw" value="${t.frameworkDone}" min="0" max="100"></div>
+    <div class="form-group"><label>刷题次数</label><input class="input" type="number" id="m_pt" value="${t.practiceTimes||0}" min="0"></div>
+    <div class="form-group"><label>易混淆考点</label><textarea class="textarea" id="m_confused" placeholder="记录易混选择题考点">${esc(t.confused||'')}</textarea></div>
+    <div class="actions">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn primary" onclick="saveSubjB('${id||''}')">保存</button>
+    </div>
+  `);
+}
+
+function saveSubjB(id) {
+  const sub = DB.subjects[currentSubject];
+  const data = {
+    chapter: document.getElementById('m_chapter').value.trim(),
+    deadline: document.getElementById('m_deadline').value,
+    frameworkDone: Math.min(100, Math.max(0, parseInt(document.getElementById('m_fw').value) || 0)),
+    practiceTimes: parseInt(document.getElementById('m_pt').value) || 0,
+    confused: document.getElementById('m_confused').value.trim(),
+  };
+  if (!data.chapter) { alert('请输入章节名称'); return; }
+  if (id) {
+    const t = sub.tasks.find(x => x.id === id);
+    const wasDone = t.frameworkDone >= 100;
+    Object.assign(t, data);
+    if (!wasDone && data.frameworkDone >= 100) {
+      DB.settings.points += 10;
+      DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 10, reason: `完成${sub.name}框架：${data.chapter}` });
+    } else if (wasDone && data.frameworkDone < 100) {
+      DB.settings.points = Math.max(0, DB.settings.points - 10);
+    }
+  } else {
+    sub.tasks.push({ id: uid(), ...data });
+    if (data.frameworkDone >= 100) {
+      DB.settings.points += 10;
+      DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 10, reason: `完成${sub.name}框架：${data.chapter}` });
+    }
+  }
+  saveDB(); closeModal(); render();
+}
+
+function practiceSubjB(id) {
+  const t = DB.subjects[currentSubject].tasks.find(x => x.id === id);
+  t.practiceTimes = (t.practiceTimes || 0) + 1;
+  DB.settings.points += 2;
+  DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'add', amount: 2, reason: `${DB.subjects[currentSubject].name}刷题：${t.chapter}` });
+  saveDB(); render();
+}
+
+function delSubjB(id) {
+  if (!confirm('确认删除？')) return;
+  DB.subjects[currentSubject].tasks = DB.subjects[currentSubject].tasks.filter(x => x.id !== id);
+  saveDB(); render();
+}
+
+// ============================================================
+// 面板4：运动&体态记录库
+// ============================================================
+function viewExercise() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(pageHeader('🏋️ 运动&体态记录库',
+    '无时间限制 · 训练结束随时录入 · 仪表盘自动生成每周完成率'));
+
+  // 统计
+  const now = new Date();
+  const weekStart = addDays(now, -now.getDay());
+  const weekEnd = addDays(weekStart, 6);
+  const weekEx = DB.exercises.filter(e => {
+    const d = parse(e.date);
+    return d >= weekStart && d <= weekEnd && e.done;
+  }).length;
+  const totalEx = DB.exercises.filter(e => e.done).length;
+
+  const statDiv = el('div', 'stat-grid');
+  statDiv.innerHTML = `
+    <div class="stat-box"><div class="num">${weekEx}/7</div><div class="label">本周完成天数</div></div>
+    <div class="stat-box"><div class="num accent">${Math.round(weekEx/7*100)}%</div><div class="label">本周出勤率</div></div>
+    <div class="stat-box"><div class="num info">${totalEx}</div><div class="label">累计训练天数</div></div>
+    <div class="stat-box"><div class="num">${DB.exercises.length}</div><div class="label">总记录条数</div></div>
+  `;
+  frag.appendChild(statDiv);
+
+  // 录入表单（折叠）
+  const form = el('details', 'form-collapse');
+  form.innerHTML = `
+    <summary>快速录入运动记录</summary>
+    <div class="inner">
+      <div class="form-row">
+        <div class="form-group" style="flex:1"><label>日期</label><input class="input" type="date" id="ex_date" value="${todayStr()}"></div>
+        <div class="form-group" style="flex:1"><label>是否完成30min训练</label><select class="select" id="ex_done"><option value="1">✅ 完成</option><option value="0">❌ 未完成</option></select></div>
+      </div>
+      <div class="form-group"><label>训练内容</label><input class="input" id="ex_content" placeholder="如：上肢力量 / 拉伸 / 跑步"></div>
+      <div class="form-group"><label>身体/体态感受</label><textarea class="textarea" id="ex_feel" placeholder="训练后专注力、腰背不适感变化等"></textarea></div>
+      <button class="btn primary" id="exSave">保存记录</button>
+    </div>
+  `;
+  frag.appendChild(form);
+
+  // 记录列表
+  const card = el('div', 'card');
+  card.innerHTML = `
+    <div class="card-title"><span class="icon">📋</span>训练记录<span class="hint">最近在前</span></div>
+    <div id="exList"></div>
+  `;
+  frag.appendChild(card);
+
+  setTimeout(() => {
+    document.getElementById('exSave').onclick = saveExercise;
+    renderExList();
+  }, 0);
+
+  return frag;
+}
+
+function saveExercise() {
+  const data = {
+    id: uid(),
+    date: document.getElementById('ex_date').value,
+    done: document.getElementById('ex_done').value === '1',
+    content: document.getElementById('ex_content').value.trim(),
+    feel: document.getElementById('ex_feel').value.trim(),
+  };
+  if (!data.date) { alert('请选择日期'); return; }
+  DB.exercises.unshift(data);
+  if (data.done) {
+    DB.settings.points += 5;
+    DB.pointLogs.unshift({ id: uid(), date: data.date, type: 'add', amount: 5, reason: '完成30min训练' });
+  }
+  saveDB();
+  // 清空表单
+  document.getElementById('ex_content').value = '';
+  document.getElementById('ex_feel').value = '';
+  render();
+}
+
+function renderExList() {
+  const wrap = document.getElementById('exList');
+  if (!DB.exercises.length) {
+    wrap.innerHTML = `<div class="empty"><div class="icon">🏋️</div><div class="text">暂无运动记录，开始你的第一次训练吧</div></div>`;
+    return;
+  }
+  wrap.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>日期</th><th>完成</th><th>训练内容</th><th>身体/体态感受</th><th>操作</th></tr></thead>
+    <tbody>
+      ${DB.exercises.map(e => `<tr>
+        <td class="mono">${e.date}</td>
+        <td>${e.done ? '<span class="tag done">✓ 完成</span>' : '<span class="tag todo">未完成</span>'}</td>
+        <td>${esc(e.content||'—')}</td>
+        <td class="text-sm text-muted">${esc(e.feel||'—')}</td>
+        <td><button class="btn icon-btn danger" onclick="delEx('${e.id}')">✕</button></td>
+      </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+function delEx(id) {
+  if (!confirm('确认删除？')) return;
+  DB.exercises = DB.exercises.filter(x => x.id !== id);
+  saveDB(); render();
+}
+
+// ============================================================
+// 面板5：积分&休闲奖励台账
+// ============================================================
+function viewPoints() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(pageHeader('🎁 积分&休闲奖励台账',
+    '双向同步实体看板 · 新增任务+积分 · 兑换福利-积分 · 记录每次兑换时间'));
+
+  // 积分总览
+  const total = DB.settings.points;
+  const earned = DB.pointLogs.filter(l => l.type === 'add').reduce((s,l) => s+l.amount, 0);
+  const spent = DB.pointLogs.filter(l => l.type === 'sub').reduce((s,l) => s+l.amount, 0);
+
+  const statDiv = el('div', 'stat-grid');
+  statDiv.innerHTML = `
+    <div class="stat-box"><div class="num accent">${total}</div><div class="label">当前库存</div></div>
+    <div class="stat-box"><div class="num">+${earned}</div><div class="label">累计获得</div></div>
+    <div class="stat-box"><div class="num danger">-${spent}</div><div class="label">累计兑换</div></div>
+    <div class="stat-box"><div class="num info">${DB.pointLogs.length}</div><div class="label">流水条数</div></div>
+  `;
+  frag.appendChild(statDiv);
+
+  // 操作区
+  const card = el('div', 'card');
+  card.innerHTML = `
+    <div class="card-title"><span class="icon">⚡</span>积分操作<span class="hint">手动调整积分</span></div>
+    <div class="form-row">
+      <div class="form-group" style="flex:1"><label>类型</label>
+        <select class="select" id="pt_type">
+          <option value="add">+ 获得积分（完成任务）</option>
+          <option value="sub">- 兑换福利</option>
+        </select>
+      </div>
+      <div class="form-group" style="width:100px"><label>积分数</label><input class="input" type="number" id="pt_amount" value="10" min="1"></div>
+      <div class="form-group" style="flex:2"><label>事由</label><input class="input" id="pt_reason" placeholder="如：完成本周二级任务 / 兑换1小时游戏"></div>
+      <button class="btn primary" id="ptSave" style="height:34px">记录</button>
+    </div>
+  `;
+  frag.appendChild(card);
+
+  // 推荐兑换福利
+  const rewCard = el('div', 'card');
+  rewCard.innerHTML = `
+    <div class="card-title"><span class="icon">🎯</span>推荐休闲福利<span class="hint">点击直接兑换</span></div>
+    <div class="grid grid-4" id="rewardGrid"></div>
+  `;
+  frag.appendChild(rewCard);
+
+  // 流水
+  const logCard = el('div', 'card');
+  logCard.innerHTML = `
+    <div class="card-title"><span class="icon">📜</span>积分流水<span class="hint">记录每一次兑换时间，避免超额享乐</span></div>
+    <div id="ptLog"></div>
+  `;
+  frag.appendChild(logCard);
+
+  setTimeout(() => {
+    document.getElementById('ptSave').onclick = savePointLog;
+    renderRewards();
+    renderPointLog();
+  }, 0);
+
+  return frag;
+}
+
+const REWARDS = [
+  { name: '1集动漫/剧集', cost: 15, icon: '📺' },
+  { name: '30分钟游戏', cost: 20, icon: '🎮' },
+  { name: '1杯奶茶/零食', cost: 25, icon: '🧋' },
+  { name: '1小时影视', cost: 30, icon: '🎬' },
+  { name: '外卖一顿', cost: 40, icon: '🍔' },
+  { name: '半天放风', cost: 60, icon: '🚶' },
+  { name: '购买小物（<50元）', cost: 50, icon: '🛍️' },
+  { name: '睡到自然醒', cost: 35, icon: '😴' },
+];
+
+function renderRewards() {
+  const grid = document.getElementById('rewardGrid');
+  grid.innerHTML = REWARDS.map((r, i) => {
+    const can = DB.settings.points >= r.cost;
+    return `<div class="card" style="margin:0;text-align:center;cursor:${can?'pointer':'not-allowed'};opacity:${can?1:0.5}" ${can?`onclick="redeemReward(${i})"`:''}>
+      <div style="font-size:28px">${r.icon}</div>
+      <div class="text-sm" style="margin:6px 0">${r.name}</div>
+      <div class="text-accent mono" style="font-weight:700">${r.cost} 分</div>
+    </div>`;
+  }).join('');
+}
+
+function redeemReward(i) {
+  const r = REWARDS[i];
+  if (DB.settings.points < r.cost) { alert('积分不足'); return; }
+  if (!confirm(`确认兑换「${r.name}」？消耗 ${r.cost} 积分`)) return;
+  DB.settings.points -= r.cost;
+  DB.pointLogs.unshift({ id: uid(), date: todayStr(), type: 'sub', amount: r.cost, reason: `兑换：${r.name}` });
+  saveDB(); render();
+}
+
+function savePointLog() {
+  const type = document.getElementById('pt_type').value;
+  const amount = parseInt(document.getElementById('pt_amount').value) || 0;
+  const reason = document.getElementById('pt_reason').value.trim();
+  if (!reason) { alert('请输入事由'); return; }
+  if (amount <= 0) { alert('积分需大于0'); return; }
+  if (type === 'sub' && amount > DB.settings.points) { alert('积分不足'); return; }
+  DB.pointLogs.unshift({ id: uid(), date: todayStr(), type, amount, reason });
+  DB.settings.points += type === 'add' ? amount : -amount;
+  saveDB(); render();
+}
+
+function renderPointLog() {
+  const wrap = document.getElementById('ptLog');
+  if (!DB.pointLogs.length) {
+    wrap.innerHTML = `<div class="empty"><div class="icon">📜</div><div class="text">暂无积分流水</div></div>`;
+    return;
+  }
+  wrap.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>日期</th><th>类型</th><th>积分</th><th>事由</th><th>操作</th></tr></thead>
+    <tbody>
+      ${DB.pointLogs.map(l => `<tr>
+        <td class="mono">${l.date}</td>
+        <td>${l.type==='add'?'<span class="tag done">获得</span>':'<span class="tag overdue">兑换</span>'}</td>
+        <td class="mono ${l.type==='add'?'text-success':'text-danger'}">${l.type==='add'?'+':'-'}${l.amount}</td>
+        <td>${esc(l.reason)}</td>
+        <td><button class="btn icon-btn danger" onclick="delPointLog('${l.id}')">✕</button></td>
+      </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+function delPointLog(id) {
+  if (!confirm('删除该流水将回退积分变动，确认？')) return;
+  const l = DB.pointLogs.find(x => x.id === id);
+  DB.settings.points += l.type === 'add' ? -l.amount : l.amount;
+  DB.settings.points = Math.max(0, DB.settings.points);
+  DB.pointLogs = DB.pointLogs.filter(x => x.id !== id);
+  saveDB(); render();
+}
+
+// ============================================================
+// 面板6：工作台规则
+// ============================================================
+function viewRules() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(pageHeader('📋 工作台规则',
+    '针对「三分钟热度」额外设计的机制 · 已写入工作台'));
+
+  const rules = [
+    { n: 1, title: '任务颗粒度切小', desc: '拒绝"本月背完整本书"，统一拆分为【每周截止任务】，更容易启动，减少畏难情绪。所有面板的任务都以周为单位设置Deadline。' },
+    { n: 2, title: '容错缓冲机制', desc: '每周1天轻量日（周日），不考核硬性任务，不计入摆烂；连续3天完全停滞，自动触发复盘提醒，允许调整任务量，不要直接放弃。' },
+    { n: 3, title: '可视化正向激励', desc: '重点利用仪表盘图表：当你看见折线稳步上涨、运动柱状图填满，持续提供成就感，抵消倦怠。' },
+    { n: 4, title: '灵活录入机制', desc: '不需要每天打开工作台打卡，只需要在每周Deadline到来前补录完成情况，适配你讨厌固定日程的习惯。' },
+  ];
+
+  const card = el('div', 'card');
+  card.innerHTML = `<div class="card-title"><span class="icon">🛡️</span>四大反三分钟热度机制</div>
+    <ul class="rules-list">${rules.map(r => `
+      <li>
+        <div class="num">${r.n}</div>
+        <div class="content">
+          <h4>${r.title}</h4>
+          <p>${r.desc}</p>
+        </div>
+      </li>`).join('')}
+    </ul>`;
+  frag.appendChild(card);
+
+  // 积分规则
+  const pointsCard = el('div', 'card');
+  pointsCard.innerHTML = `<div class="card-title"><span class="icon">⚡</span>积分规则</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>行为</th><th>积分变动</th></tr></thead>
+      <tbody>
+        <tr><td>完成计算机二级周任务</td><td class="text-success mono">+10</td></tr>
+        <tr><td>完成背诵科目批次（思修/习概）</td><td class="text-success mono">+15</td></tr>
+        <tr><td>完成框架科目章节（经济法/基础会计）</td><td class="text-success mono">+10</td></tr>
+        <tr><td>框架科目刷题 +1次</td><td class="text-success mono">+2</td></tr>
+        <tr><td>完成30min训练</td><td class="text-success mono">+5</td></tr>
+        <tr><td>兑换休闲福利</td><td class="text-danger mono">按标价扣除</td></tr>
+      </tbody>
+    </table></div>`;
+  frag.appendChild(pointsCard);
+
+  // 数据管理
+  const mgmtCard = el('div', 'card');
+  mgmtCard.innerHTML = `<div class="card-title"><span class="icon">⚙️</span>数据管理</div>
+    <p class="text-muted text-sm mb-2">所有数据存储在浏览器本地（localStorage），刷新不会丢失。清除浏览器数据将导致丢失，建议定期导出备份。</p>
+    <div class="flex gap-2">
+      <button class="btn" onclick="exportData()">⬇ 导出数据备份</button>
+      <button class="btn" onclick="importData()">⬆ 导入数据</button>
+      <button class="btn danger" onclick="resetData()">🗑 重置全部数据</button>
+    </div>`;
+  frag.appendChild(mgmtCard);
+
+  return frag;
+}
+
+function exportData() {
+  const data = JSON.stringify(DB, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `workbuddy_backup_${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        DB = deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), data);
+        saveDB(); render();
+        alert('导入成功');
+      } catch(err) { alert('导入失败：文件格式错误'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function resetData() {
+  if (!confirm('确认重置全部数据？此操作不可恢复！')) return;
+  if (!confirm('再次确认：所有任务、记录、积分都将清空！')) return;
+  localStorage.removeItem(STORE_KEY);
+  DB = loadDB();
+  saveDB(); render();
+}
+
+// ========== 模态框 ==========
+function showModal(html) {
+  const m = document.getElementById('modal');
+  m.innerHTML = `<div class="modal">${html}</div>`;
+  m.classList.add('show');
+  m.onclick = e => { if (e.target === m) closeModal(); };
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+// ========== HTML转义 ==========
+function esc(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ========== 启动 ==========
+render();
+
+// 暴露给 onclick
+window.saveExamDate = saveExamDate;
+window.closeModal = closeModal;
+window.toggleL2Status = toggleL2Status;
+window.editL2Task = editL2Task;
+window.saveL2Task = saveL2Task;
+window.delL2 = delL2;
+window.editError = editError;
+window.saveError = saveError;
+window.toggleErrMastered = toggleErrMastered;
+window.delErr = delErr;
+window.toggleSubjAStatus = toggleSubjAStatus;
+window.editSubjA = editSubjA;
+window.saveSubjA = saveSubjA;
+window.delSubjA = delSubjA;
+window.editSubjB = editSubjB;
+window.saveSubjB = saveSubjB;
+window.practiceSubjB = practiceSubjB;
+window.delSubjB = delSubjB;
+window.delEx = delEx;
+window.redeemReward = redeemReward;
+window.savePointLog = savePointLog;
+window.delPointLog = delPointLog;
+window.exportData = exportData;
+window.importData = importData;
+window.resetData = resetData;
+
+</script>
+</body>
+</html>
